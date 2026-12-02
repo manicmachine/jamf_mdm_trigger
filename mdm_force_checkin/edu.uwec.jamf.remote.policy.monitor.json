@@ -1,0 +1,125 @@
+{
+  "title": "Jamf Remote Policy Monitor (edu.uwec.jamf.remote.policy.monitor)",
+  "description": "Triggers a remote `jamf policy` run on the computer when this profile is installed. Use it to run a check-in, a specific policy by ID, or a custom event, and optionally to clear stalled policy processes first.",
+  "__preferencedomain": "edu.uwec.jamf.remote.policy.monitor",
+  "__version": "1.0",
+  "type": "object",
+  "properties": {
+    "commandUUID": {
+      "title": "Command UUID",
+      "description": "Optional unique identifier for this request, used to prevent repeat policy triggers. If left empty, the monitor reruns this policy whenever macOS updates Managed Preferences (whenever a profile is installed or removed) until this profile is unscoped. If set to an invalid UUID, the monitor only processes `handleRunningPolicies` and then runs `jamf policy` with default settings, to avoid rerunning destructive actions. NOTE: Admins can generate a valid UUID quickly by running `uuidgen` in Terminal.",
+      "type": "string",
+      "default": "",
+      "pattern": "^$|^[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}$",
+      "property_order": 5,
+      "options": {
+        "infoText": "Key: commandUUID. Format: XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX, or leave empty."
+      }
+    },
+    "handleRunningPolicies": {
+      "title": "Handle Running Policies",
+      "description": "How to handle any `jamf policy` processes already running. Useful for clearing stalled or broken policies. Abort: Exit without queueing if an existing `jamf policy` process is found; otherwise run as configured. Ignore: leave them running, queue this command and exit. Kill: kill all running `jamf policy` processes and exit; all other settings are ignored. Kill Then Run: kill all running `jamf policy` processes, then run `jamf policy` as configured by this profile.",
+      "type": "string",
+      "default": "ignore",
+      "enum": [
+        "abort",
+        "ignore",
+        "kill",
+        "killThenRun"
+      ],
+      "property_order": 10,
+      "options": {
+        "enum_titles": [
+          "Abort (exit if a policy is already running)",
+          "Ignore (queue this command)",
+          "Kill (kill running policies and exit)",
+          "Kill Then Run (kill running policies, then queue command)"
+        ],
+        "infoText": "Key: handleRunningPolicies. Default: ignore."
+      }
+    },
+    "killTimeoutSeconds": {
+      "title": "Kill Timeout (seconds)",
+      "description": "Maximum number of seconds to wait for a process to terminate gracefully before sending SIGKILL. Only applies when `handleRunningPolicies` is kill or killThenRun. Must be a positive integer.",
+      "type": "integer",
+      "default": 30,
+      "minimum": 1,
+      "property_order": 15,
+      "options": {
+        "infoText": "Key: killTimeoutSeconds. Default: 30."
+      }
+    },
+    "randomDelaySeconds": {
+      "title": "Random Delay (seconds)",
+      "description": "Maximum number of seconds to randomly delay before running, as with `jamf policy -randomDelaySeconds`. Adds jitter to smooth server load when deploying to many computers. Set to 0 to disable.",
+      "type": "integer",
+      "default": 0,
+      "minimum": 0,
+      "property_order": 20,
+      "options": {
+        "infoText": "Key: randomDelaySeconds. Default: 0 (disabled)."
+      }
+    },
+    "event": {
+      "title": "Custom Event",
+      "description": "Custom event (trigger) of the policy to run, as with `jamf policy -event`. Leave empty to disable. Mutually exclusive with `id`; if both are set, `id` takes precedence. If neither is set, a standard check-in is run.",
+      "type": "string",
+      "default": "",
+      "property_order": 25,
+      "options": {
+        "infoText": "Key: event. Leave empty to disable."
+      }
+    },
+    "id": {
+      "title": "Policy ID",
+      "description": "Id of the policy to run, as with `jamf policy -id`. Set to 0 to disable. Mutually exclusive with `event`; if both are set, `id` takes precedence. If neither is set, a standard check-in is run.",
+      "type": "integer",
+      "default": 0,
+      "minimum": 0,
+      "property_order": 30,
+      "options": {
+        "infoText": "Key: id. Set to 0 to disable."
+      }
+    },
+    "forceNoRecon": {
+      "title": "Force No Recon",
+      "description": "Prevents an inventory update (recon), even if a policy is configured to submit one, as with `jamf policy -forceNoRecon`.",
+      "type": "boolean",
+      "default": false,
+      "property_order": 35,
+      "options": {
+        "infoText": "Key: forceNoRecon. Default: false."
+      }
+    },
+    "doNotRestart": {
+      "title": "Do Not Restart",
+      "description": "Prevents a restart, even if a policy is configured to restart the computer.",
+      "type": "boolean",
+      "default": false,
+      "property_order": 40,
+      "options": {
+        "infoText": "Key: doNotRestart. Default: false."
+      }
+    },
+    "forceAppUpdates": {
+      "title": "Force App Updates",
+      "description": "Attempt to update the jamf binary and other apps, even if they are already running the same version as Jamf Pro.",
+      "type": "boolean",
+      "default": false,
+      "property_order": 45,
+      "options": {
+        "infoText": "Key: forceAppUpdates. Default: false."
+      }
+    },
+    "noInteraction": {
+      "title": "No Interaction",
+      "description": "Don't show any user interaction messages.",
+      "type": "boolean",
+      "default": false,
+      "property_order": 50,
+      "options": {
+        "infoText": "Key: noInteraction. Default: false."
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!--
+		handleRunningRecons: Determines what, if anything, should be done to any currently running `jamf recon` processes.
+		Useful for clearing stalled or broken extension attributes.
+		
+		Options:
+			- abort:       Exit without running if an existing `jamf recon` process is found.
+			               Default if the key is missing, empty, or set to an unrecognized value.
+			- kill:        Kill all running `jamf recon` processes and exit. All other properties are ignored.
+			- killThenRun: Kill all running `jamf recon` processes, then run `jamf recon` as configured by this profile.
+	-->
+	<key>handleRunningRecons</key>
+	<string>abort</string>
+
+	<!--
+		randomDelaySeconds: Maximum number of seconds to randomly delay before running.
+		Adds jitter to smooth server load when deploying to many computers.
+		Set to 0 to disable (run immediately). Defaults to 300 seconds.
+	-->
+	<key>randomDelaySeconds</key>
+	<integer>300</integer>
+</dict>
+</plist>

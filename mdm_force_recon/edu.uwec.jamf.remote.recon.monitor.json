@@ -1,0 +1,40 @@
+{
+  "title": "Jamf Remote Recon Monitor (edu.uwec.jamf.remote.recon.monitor)",
+  "description": "Triggers a remote `jamf recon` run on the computer when this profile is installed. Use it to run a recon or kill a currently running recon, useful for clearing stalled or broken extension attributes, then optionally triggering a subsequent recon.",
+  "__preferencedomain": "edu.uwec.jamf.remote.recon.monitor",
+  "__version": "1.0",
+  "type": "object",
+  "properties": {
+    "handleRunningRecons": {
+      "title": "Handle Running Recons",
+      "description": "Determines what, if anything, should be done to any currently running `jamf recon` processes. Useful for clearing stalled or broken extension attributes. Abort: Exit without running if an existing `jamf recon` process is found. Default if the key is missing, empty, or set to an unrecognized value. Kill: kill all running `jamf recon` processes and exit; all other settings are ignored. Kill Then Run: kill all running `jamf recon` processes, then run `jamf recon` as configured by this profile.",
+      "type": "string",
+      "default": "abort",
+      "enum": [
+        "abort",
+        "kill",
+        "killThenRun"
+      ],
+      "property_order": 5,
+      "options": {
+        "enum_titles": [
+          "Abort (exit if recon is already running)",
+          "Kill (kill running recon and exit)",
+          "Kill Then Run (kill running recon, then queue another)"
+        ],
+        "infoText": "Key: handleRunningRecons. Default: abort."
+      }
+    },
+    "randomDelaySeconds": {
+      "title": "Random Delay (seconds)",
+      "description": "Maximum number of seconds to randomly delay before running. Adds jitter to smooth server load when deploying to many computers. Set to 0 to disable (run immediately). Defaults to 300 seconds.",
+      "type": "integer",
+      "default": 300,
+      "minimum": 0,
+      "property_order": 10,
+      "options": {
+        "infoText": "Key: randomDelaySeconds. Default: 300."
+      }
+    }
+  }
+}

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!--
+		commandUUID: Optional identifier that identifies a specific request, used to prevent repeat policy triggers. 
+		If not present, the monitor will rerun this policy if macOS updates Managed Preferences before the trigger 
+		profile is unscoped. This happens whenever a profile is installed/uninstalled on the device.
+
+		If this value isn't empty and contains an invalid UUID, the monitor will only process `handleRunningPolicies` and
+		then run `jamf policy` with default settings. This is intended to avoid potentially (re)running destructive
+		actions.
+
+		NOTE: Admins can easily generate a unique UUID by running `uuidgen` in Terminal.
+	-->
+	<key>commandUUID</key>
+	<string></string>
+
+	<!--
+		handleRunningPolicies: Determines what, if anything, should be done to any currently running `jamf policy` processes.
+		Useful for clearing stalled or broken policies.
+		
+		Options:
+			- abort:       Exit without queueing if an existing `jamf policy` process is found.
+			- ignore:      Leave running policies untouched; queue this command and exit.
+			               Default if the key is missing, empty, or set to an unrecognized value.
+			- kill:        Kill all running `jamf policy` processes and exit. All other properties are ignored.
+			- killThenRun: Kill all running `jamf policy` processes, then run `jamf policy` as configured by this profile.
+	-->
+	<key>handleRunningPolicies</key>
+	<string>ignore</string>
+
+	<!--
+		killTimeoutSeconds: Maximum number of seconds the script will wait for a process to gracefully terminate before
+		sending a SIGKILL signal to abruptly end it. Only applicable when handleRunningPolicies is set to kill or killThenRun.
+		Default is 30 if missing or invalid, must be a positive integer.
+	-->
+	<key>killTimeoutSeconds</key>
+	<integer>30</integer>
+
+	<!--
+		randomDelaySeconds: Maximum number of seconds to randomly delay before running, as with `jamf policy -randomDelaySeconds`.
+		Adds jitter to smooth server load when deploying to many computers.
+		Set to 0 to disable.
+	-->
+	<key>randomDelaySeconds</key>
+	<integer>0</integer>
+
+	<!--
+		event: Custom event (trigger) of the policy to run, as with `jamf policy -event`.
+		Set to an empty string to disable. Mutually exclusive with 'id'. If both are provided, 'id' takes precedence.
+		If neither 'event' nor 'id' is set, a standard check-in is run.
+	-->
+	<key>event</key>
+	<string></string>
+
+	<!--
+		id: ID of the policy to run, as with `jamf policy -id`.
+		Set to 0 to disable. Mutually exclusive with 'event'. If both are provided, 'id' takes precedence. 
+		If neither 'event' nor 'id' is set, a standard check-in is run.
+	-->
+	<key>id</key>
+	<integer>0</integer>
+
+	<!--
+		forceNoRecon: Prevents an inventory update (recon), even if a policy is configured to submit one,
+		as with `jamf policy -forceNoRecon`.
+	-->
+	<key>forceNoRecon</key>
+	<false/>
+
+	<!--
+		doNotRestart: Prevents a restart, even if a policy is configured to restart the computer.
+	-->
+	<key>doNotRestart</key>
+	<false/>
+
+	<!--
+		forceAppUpdates: Attempt to update the jamf binary and other apps, even if currently running the same version as Jamf Pro.
+	-->
+	<key>forceAppUpdates</key>
+	<false/>
+
+	<!-- 
+		noInteraction: Don't show any user interaction messages.
+	-->
+	<key>noInteraction</key>
+	<false/>
+</dict>
+</plist>
