@@ -65,7 +65,18 @@ Each component needs two pieces on every Mac you want to trigger:
 
 You can install them either way below.
 
-### Option 1: Deploy the launch daemons and scripts yourself
+### Option 1: Use the included installers
+
+Deploy the current installers, available on the Releases page, via a policy.
+
+> [!NOTE]
+> Packages downloaded from GitHub may be quarantined by Gatekeeper. If a package won't open or upload, remove the quarantine attribute first:
+>
+> ```bash
+> xattr -d com.apple.quarantine /path/to/*.pkg
+> ```
+
+### Option 2: Deploy the launch daemons and scripts yourself
 
 Deploy the files with your own package, Jamf policy, or script:
 
@@ -85,17 +96,6 @@ sudo launchctl bootstrap system /Library/LaunchDaemons/edu.uwec.jamf.remote.poli
 ```bash
 sudo launchctl bootstrap system /Library/LaunchDaemons/edu.uwec.jamf.remote.recon.monitor.plist
 ```
-
-### Option 2: Use the included installers
-
-Deploy the current installers, available on the Releases page, via a policy.
-
-> [!NOTE]
-> Packages downloaded from GitHub may be quarantined by Gatekeeper. If a package won't open or upload, remove the quarantine attribute first:
->
-> ```bash
-> xattr -d com.apple.quarantine /path/to/*.pkg
-> ```
 
 ## Usage
 
