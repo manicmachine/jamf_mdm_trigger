@@ -88,12 +88,7 @@ sudo launchctl bootstrap system /Library/LaunchDaemons/edu.uwec.jamf.remote.reco
 
 ### Option 2: Use the included installers
 
-The [Installers](Installers) folder has packages ready to deploy:
-
-- `jamf_remote_policy_monitor_v1.0.pkg`
-- `jamf_remote_recon_monitor_v1.0.pkg`
-
-Upload them to Jamf Pro and deploy them with a policy, or install them by hand.
+Deploy the current installers, available on the Releases page, via a policy.
 
 > [!NOTE]
 > Packages downloaded from GitHub may be quarantined by Gatekeeper. If a package won't open or upload, remove the quarantine attribute first:
